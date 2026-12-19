@@ -1446,6 +1446,7 @@ name = "ok-dqn"
 version = "0.0.1"
 source = { editable = "projects/ok_DQN" }
 dependencies = [
+    { name = "coppercollab" },
     { name = "coppercore" },
     { name = "matplotlib" },
     { name = "wandb" },
@@ -1453,6 +1454,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "coppercollab", editable = "packages/coppercollab" },
     { name = "coppercore", editable = "packages/coppercore" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "wandb", specifier = ">=0.30.0" },
