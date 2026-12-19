@@ -4,38 +4,64 @@ from ok_dqn.agent.DQN_agent import DQNAgent
 from coppercore.dqn.snake_render import RenderedSnakeEnv
 
 
+width = 17
+height = 15
+max_steps_no_food = 120
+n_steps = 2_000_000
+explore_frac = 0.60
+window_radius = 3
+sample_size = 128
+eval_every = 10_000
+update_every = 20
+buffer_size = 500_000
+learning_rate = 0.0003
+
+
 def make_snake_env():
-    return SnakeEnv(width=5, height=5, seed=0, max_steps_no_food=100, obs_mode="obs")
+    return SnakeEnv(
+        width=width,
+        height=height,
+        seed=0,
+        max_steps_no_food=max_steps_no_food,
+        obs_mode="obs",
+        obs_window_radius=window_radius,
+    )
 
 
 def make_video_env():
     return RenderedSnakeEnv(
-        width=5,
-        height=5,
+        width=width,
+        height=height,
         seed=0,
-        max_steps_no_food=100,
+        max_steps_no_food=max_steps_no_food,
         obs_mode="obs",
         render_mode="rgb_array",
+        obs_window_radius=window_radius,
     )
 
 
 env = make_snake_env()
 n_actions = env.n_actions
 n_states = env.n_states
-state_dim = env.reset()[0].size
+state_dim = env.obs_dim
+
 dqn_agent = DQNAgent(
     action_space=n_actions,
     state_dim=state_dim,
-    buffer_size=20_000,
-    sample_size=64,
-    decay_eps=0.9995,
+    buffer_size=buffer_size,
+    sample_size=sample_size,
+    n_steps=n_steps,
+    explore_frac=explore_frac,
+    learning_rate=learning_rate,
+    update_every=update_every,
+    huber=True,
 )
 
 train(
     dqn_agent,
     make_snake_env,
-    n_steps=250_000,
-    eval_every=2_000,
+    n_steps=n_steps,
+    eval_every=10_000,
     group="OK",
     name="OK-dqn-snake",
     config={"alpha": dqn_agent.optimizer.learning_rate, "gamma": dqn_agent.gamma},
