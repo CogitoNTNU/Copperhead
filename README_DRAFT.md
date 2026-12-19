@@ -143,16 +143,10 @@ uv run --all-packages --group docs mkdocs serve
 ## Additions for future projects
 
 - **Convolutional layers in NumPy:** Implement `Conv2D` so the agent can learn directly from the full 2D grid without handcrafted local-window or flood-fill features.
+- **Autograd engine:** Implement an autograd engine and tensor class to make prototyping faster, as per now you have to pass in derivatives manually when switching loss- or activation functions
 - **Parallel environments & GPU acceleration:** Vectorize episode rollouts or port the NumPy backend to speed up multi-million-step training runs.
 - **Rainbow DQN extensions:** Add Prioritized Experience Replay (PER), Dueling DQN, and n-step returns on top of the existing replay buffer and harness.
 - **Policy-gradient methods:** Implement REINFORCE or PPO from scratch and compare sample efficiency and late-game survival against DQN on the same Snake environment.
-- **Full training resume:** Extend the existing network and optimizer checkpointing to also save replay buffer state, target network weights, and RNG state.
-
-## Acknowledgments
-
-- Mnih et al., [*Playing Atari with Deep Reinforcement Learning*](https://arxiv.org/abs/1312.5602) (2013) and [*Human-level control through deep reinforcement learning*](https://www.nature.com/articles/nature14236) (2015) — the foundational DQN papers.
-- van Hasselt et al., [*Deep Reinforcement Learning with Double Q-learning*](https://arxiv.org/abs/1509.06461) (2015) — addressing Q-value overestimation.
-- Sutton & Barto, [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html) — core Q-learning and temporal-difference theory.
 
 ## License
 
