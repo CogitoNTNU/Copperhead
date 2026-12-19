@@ -40,30 +40,34 @@ def make_video_env():
     )
 
 
-env = make_snake_env()
-n_actions = env.n_actions
-n_states = env.n_states
-state_dim = env.obs_dim
+def main():
+    env = make_snake_env()
+    n_actions = env.n_actions
+    state_dim = env.obs_dim
 
-dqn_agent = DQNAgent(
-    action_space=n_actions,
-    state_dim=state_dim,
-    buffer_size=buffer_size,
-    sample_size=sample_size,
-    n_steps=n_steps,
-    explore_frac=explore_frac,
-    learning_rate=learning_rate,
-    update_every=update_every,
-    huber=True,
-)
+    dqn_agent = DQNAgent(
+        action_space=n_actions,
+        state_dim=state_dim,
+        buffer_size=buffer_size,
+        sample_size=sample_size,
+        n_steps=n_steps,
+        explore_frac=explore_frac,
+        learning_rate=learning_rate,
+        update_every=update_every,
+        huber=True,
+    )
 
-train(
-    dqn_agent,
-    make_snake_env,
-    n_steps=n_steps,
-    eval_every=10_000,
-    group="OK",
-    name="OK-dqn-snake",
-    config={"alpha": dqn_agent.optimizer.learning_rate, "gamma": dqn_agent.gamma},
-    make_video_env=make_video_env,
-)
+    train(
+        dqn_agent,
+        make_snake_env,
+        n_steps=n_steps,
+        eval_every=10_000,
+        group="OK",
+        name="OK-dqn-snake",
+        config={"alpha": dqn_agent.optimizer.learning_rate, "gamma": dqn_agent.gamma},
+        make_video_env=make_video_env,
+    )
+
+
+if __name__ == "__main__":
+    main()
