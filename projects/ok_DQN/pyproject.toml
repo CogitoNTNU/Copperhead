@@ -7,7 +7,7 @@ dependencies = [
     "coppercore",
     "coppercollab",
     "matplotlib>=3.11.2",
-    "wandb>=0.30.0",
+    "wandb>=0.32.0",
 ]
 
 [tool.uv.sources]
